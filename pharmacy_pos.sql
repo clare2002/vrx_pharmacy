@@ -32,19 +32,21 @@ CREATE TABLE `categories` (
   `category_name` varchar(50) NOT NULL,
   `description` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `icon` varchar(10) DEFAULT '?'
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `icon` varchar(10) DEFAULT '💊',
+  `status` enum('active','inactive') DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `categories`
 --
 
-INSERT INTO `categories` (`category_id`, `category_name`, `description`, `created_at`, `icon`) VALUES
-(1, 'Antibiotics', 'Antibacterial medications', '2025-12-06 05:04:58', '💊'),
-(2, 'Antihistamines', 'Allergy relief medications', '2025-12-06 05:04:58', '💊'),
-(3, 'First Aid', 'Basic first aid supplies', '2025-12-06 05:04:58', '💊'),
-(4, 'Pain Relief', 'Pain management medications', '2025-12-06 05:04:58', '💊'),
-(6, 'Vitamins', 'Vitamin supplements', '2025-12-06 05:04:58', '💊');
+INSERT INTO `categories` (`category_id`, `category_name`, `description`, `created_at`, `icon`, `status`) VALUES
+(1, 'Antibiotics', 'Antibacterial medications', '2025-12-06 05:04:58', '💊', 'active'),
+(2, 'Antihistamines', 'Allergy relief medications', '2025-12-06 05:04:58', '💊', 'active'),
+(3, 'First Aid', 'Basic first aid supplies', '2025-12-06 05:04:58', '💊', 'active'),
+(4, 'Pain Relief', 'Pain management medications', '2025-12-06 05:04:58', '💊', 'active'),
+(6, 'Vitamins', 'Vitamin supplements', '2025-12-06 05:04:58', '💊', 'active');
 
 -- --------------------------------------------------------
 
